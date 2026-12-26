@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: #eff6fb;
+  --color-brand-100: #dcebf5;
+  --color-brand-200: #b8d7ec;
+  --color-brand-300: #87bcdf;
+  --color-brand-400: #519cd0;
+  --color-brand-500: #2b7eb8;
+  --color-brand-600: #226699;
+  --color-brand-700: #1e537c;
+  --color-brand-800: #1c4667;
+  --color-brand-900: #1a3b56;
+
+  --color-sage-50: #f2f7f5;
+  --color-sage-100: #e0ede8;
+  --color-sage-200: #c2dcd3;
+  --color-sage-300: #99c3b5;
+  --color-sage-400: #6ca493;
+  --color-sage-500: #4a7c6f;
+  --color-sage-600: #3d695e;
+  --color-sage-700: #33554d;
+  --color-sage-800: #2b453f;
+  --color-sage-900: #243a35;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --surface-bg: #f5f8fa;
+    --surface-card: #ffffff;
+    --surface-muted: #f0f4f8;
+    --border-subtle: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --surface-bg: #0f1720;
+    --surface-card: #162230;
+    --surface-muted: #1e2d3f;
+    --border-subtle: #2b3c50;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+/* Print Styles for DEMO receipts & reports */
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Subtle utility animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out both;
+}
